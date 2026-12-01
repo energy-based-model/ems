@@ -560,12 +560,13 @@
         <section class="tldr" aria-labelledby="tldr-title">
           <h2 id="tldr-title">TL;DR</h2>
           <p>
-            Energy Minimization Search (EMS) learns a single fixed energy
-            landscape for each task and solves problems by searching it. The same training framework supports
-            reasoning and planning, with additional inference compute allocated to
-            more refinement steps or more candidate solutions. On reasoning benchmarks, EMS matches or outperforms the evaluated diffusion-based
-            EBM baselines in solution quality with substantially fewer model
-            evaluations.
+            Energy Minimization Search (EMS) learns a time-independent energy function
+            for each task and searches for solutions through iterative refinement.
+            The same training framework supports reasoning and planning, with additional
+            computation allocated to more refinement steps or candidates. Across four
+            reasoning tasks, EMS achieves competitive or improved solution quality
+            relative to the evaluated diffusion-based EBM baselines, with substantially
+            fewer model evaluations and 33–40% fewer parameters.
           </p>
         </section>
 
@@ -605,12 +606,10 @@
           <figcaption>
             <strong>Unifying reasoning and planning through energy minimization.</strong>
             EMS learns a time-independent energy function for each task and refines
-            candidate assignments or trajectories on the resulting landscape. The
-            white dot represents initial candidate solutions. The arrows illustrate
-            successive refinement toward a low-energy solution, showing how a problem
-            is solved by minimizing each candidate's energy. EMS can refine multiple
-            candidates in parallel, then select the lowest-energy candidate for
-            evaluation.
+            candidate assignments or trajectories using its gradients. The white dot
+            marks an initial candidate, and arrows show refinement toward lower energy.
+            Multiple candidates can be refined in parallel, with the lowest-energy
+            candidate selected as the output.
           </figcaption>
         </figure>
 
@@ -619,25 +618,24 @@
         <section class="content-section" aria-labelledby="shared-search-title">
           <h2 id="shared-search-title">Reasoning and planning share a search problem</h2>
           <p>
-            Reasoning and planning both require finding solutions that satisfy
-            problem conditions. Prior diffusion-based EBMs refine candidates across
-            a sequence of noise-conditioned energy landscapes, which can require
-            many model evaluations at inference. EMS instead learns a fixed energy
-            function for each task:
-            energy values score candidates, while gradients guide their
-            refinement. The same training framework supports both domains,
-            and the search method and compute budget can change without retraining.
+            Reasoning and planning both involve searching for solutions that satisfy
+            constraints or reach a goal. Diffusion-based EBMs guide this search through
+            a sequence of noise-conditioned energy landscapes. EMS learns a
+            time-independent energy function for each task: its values score candidates,
+            and its gradients guide refinement. This separates the learned objective
+            from the search procedure, allowing different search methods and inference
+            budgets without retraining.
           </p>
         </section>
 
         <section class="content-section" aria-labelledby="reasoning-title">
           <h2 id="reasoning-title">Reasoning</h2>
           <p>
-            We evaluate EMS on graph coloring, N-Queens, 3-SAT, and
-            crosswords, composing learned local energies to search for
-            complete solutions. Across these tasks, EMS achieves competitive or
-            improved solution quality with substantially fewer model evaluations
-            than the evaluated diffusion-based EBM baselines.
+            We evaluate EMS on graph coloring, N-Queens, 3-SAT, and crosswords.
+            Models learn energies for local structures, such as colored edges,
+            satisfied clauses, and clue-conditioned words. At inference, we sum
+            these energies and refine complete candidate solutions, allowing
+            shared variables to account for multiple constraints.
           </p>
           <figure class="reasoning-figure">
             <img
@@ -649,10 +647,11 @@
               alt="Recorded EMS refinement of nine graph colorings, nine N-Queens boards, and nine crosswords. All graph and queen examples finish solved; five crosswords finish fully correct and four retain errors."
             />
             <figcaption>
-              <strong>Reasoning refinement samples.</strong> Graph coloring, 8, 9, 10-Queens,
-              and crosswords, left to right. Red marks conflicts or incorrect letters.
-              Pale red cells clear as errors resolve as energy is minimized. All graphs and queen boards finish
-              solved, alongside five of nine crosswords.
+              <strong>Reasoning refinement samples.</strong> Recorded refinement of graph
+              colorings, N-Queens boards (8, 9, and 10 queens), and crosswords, grouped
+              from left to right. Red marks conflicts or incorrect letters; pale red
+              cell shading disappears as errors are resolved. All shown graphs and
+              queen boards finish solved, along with five of the nine crosswords.
             </figcaption>
           </figure>
           <figure class="reasoning-results" aria-labelledby="reasoning-results-title">
@@ -668,11 +667,12 @@
               />
             </picture>
             <figcaption>
-              <strong>Reasoning results.</strong> Red bars show reported baselines.
-              Blue shows EMS. Graph-coloring conflicts are averaged across eight distributions
-              (lower is better). Higher is better for the other tasks.  Evaluation reductions compare EMS
-              with DiffEBM and count model evaluations across all candidates, resulting in subsantially less compute.
-              Full settings are in the paper.
+              <strong>Reasoning results.</strong> Red bars show reported baselines; blue
+              shows EMS. Graph-coloring conflicts are averaged across eight distributions
+              (lower is better); higher is better for the other tasks. Evaluation and
+              parameter reductions are relative to the released DiffEBM models.
+              Evaluations include all candidates, and parameter counts cover the energy
+              networks. Full settings are in the paper.
             </figcaption>
           </figure>
         </section>
@@ -736,12 +736,11 @@
             />
             <figcaption>
               <strong>Learning an energy landscape for search.</strong>
-              Equilibrium Matching trains energy gradients to guide corrupted
-              candidates toward valid solutions. Optional contrastive supervision
-              encourages valid solutions to have lower energy than perturbed alternatives.
-              At inference, EMS refines candidates on the learned landscape, optionally
-              summing local energies to account for multiple constraints. The objective
-              stays fixed throughout search.
+              Equilibrium Matching teaches energy gradients to guide corrupted candidates
+              toward valid solutions. Optional contrastive supervision encourages lower
+              energy for positive examples than their perturbed alternatives. At inference,
+              energy gradients refine candidates. For compositional reasoning, we sum local
+              energies so that refinement accounts for multiple constraints at once.
             </figcaption>
           </figure>
         </section>
