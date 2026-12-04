@@ -681,11 +681,12 @@
           <h2 id="planning-title">Planning</h2>
           <p>
             EMS searches over graph paths and continuous trajectories.
-            EMS outperforms all baselines shown in these planning comparisons,
-            with modest gains in first-action accuracy and mean goal-reaching success.
-            The same model trained on 15-node graphs improves accuracy on both
-            15- and 25-node graphs. On PointMaze, EMS improves on Decision Diffuser,
-            although success remains low on Large mazes.
+            The same model trained on 15-node graphs improves on IRED's first-action
+            accuracy on both 15- and 25-node graphs at a matched evaluation budget.
+            On Medium PointMaze, EMS improves on Decision Diffuser for full-trajectory
+            planning and matches CompDiffuser's reported success for OGBench stitching.
+            The charts highlight these settings; larger-maze results and limitations
+            are reported in the paper.
           </p>
           <figure class="planning-figure">
             <img
@@ -710,16 +711,18 @@
               <img
                 src="images/planning_results.gif"
                 loading="lazy"
-                alt="Planning baselines in burgundy and EMS in navy. Path-finding accuracy for Diffusion, IREM, IRED, and EMS is 45.2, 90.4, 92.6, and 96.3 percent on 15-node graphs, and 46.9, 88.4, 91.9, and 93.1 percent on 25-node graphs. Decision Diffuser versus EMS maze success is 30.00 versus 33.67 percent on Medium and 0.00 versus 8.86 percent on Large."
+                alt="Selected planning results, with all reported baselines in burgundy and EMS in navy. EMS achieves 93.18 percent first-action accuracy on 15-node graphs and 94.03 percent on 25-node graphs, versus IRED's 92.6 and 91.9. On Ghugare Medium, EMS achieves 33.67 percent success versus DD's 30, GSC's 93, and CompDiffuser's 100. On OGBench Medium stitch, EMS, GSC, and CompDiffuser each achieve 100 percent. Callouts compare evaluations and parameters with IRED, DD, and CompDiffuser, respectively."
               />
             </picture>
             <figcaption>
-              <strong>Planning results.</strong> Red bars show baselines. Blue shows EMS.
-              Improvements are percentage-point gains over IRED for path finding and
-              Decision Diffuser (DD) for mazes. Graph results measure first-action accuracy,
-              not complete-path execution.
-              Maze results show five-seed means with standard-deviation error bars.
-              Full settings are in the paper.
+              <strong>Selected planning results.</strong> Red bars show reported baselines;
+              blue shows EMS. Graph results measure first-action accuracy.
+              Bottom comparisons use IRED for shortest path, Decision Diffuser (DD) for
+              Ghugare, and CompDiffuser for OGBench. Evaluations count all candidates
+              and segments per planning call. Maze error bars show standard deviations
+              across five seeds where available; OGBench EMS uses one seed and 100 problems.
+              SA and GA denote state and goal augmentation. Full settings and larger-maze
+              results are in the paper.
             </figcaption>
           </figure>
         </section>
