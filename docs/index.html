@@ -589,7 +589,7 @@
             noise-dependent energy landscapes. We introduce Energy Minimization
             Search (EMS), a unified framework for reasoning and planning through
             a shared training objective and time-invariant energy minimization. EMS
-            combines Equilibrium Matching with contrastive supervision to learn an
+            combines Equilibrium Matching with optional contrastive supervision to learn an
             energy function for each task, using the energy values to evaluate
             candidates and energy gradients to guide refinement. At inference time,
             we search on this fixed landscape, allocating additional computation to
@@ -613,8 +613,8 @@
             EMS learns a time-independent energy function for each task and refines
             candidate assignments or trajectories using its gradients. The white dot
             marks an initial candidate, and arrows show refinement toward lower energy.
-            Multiple candidates can be refined in parallel, with the lowest-energy
-            candidate selected as the output.
+            Multiple candidates can be refined in parallel, with energy used to rank
+            assignments and full-trajectory plans.
           </figcaption>
         </figure>
 
@@ -688,10 +688,11 @@
             EMS searches over graph paths and continuous trajectories.
             The same model trained on 15-node graphs improves on IRED's first-action
             accuracy on both 15- and 25-node graphs at a matched evaluation budget.
-            On Medium PointMaze, EMS improves on Decision Diffuser for full-trajectory
-            planning and matches CompDiffuser's reported success for OGBench stitching.
-            The charts highlight these settings; larger-maze results and limitations
-            are reported in the paper.
+            For full-trajectory planning, EMS improves on Decision Diffuser on Medium
+            and Large Ghugare mazes, although success on Large remains low.
+            On Medium OGBench stitching, EMS matches CompDiffuser's reported success.
+            The charts highlight these comparisons; larger stitching mazes and
+            limitations are discussed in the paper.
           </p>
           <figure class="planning-figure">
             <picture>
@@ -706,10 +707,11 @@
             </picture>
             <figcaption>
               <strong>Planning refinement samples.</strong>
-              Recorded first-action predictions and stitched maze plans.
+              Selected recorded first-action predictions and stitched OGBench maze plans.
               Circles mark starts and stars mark goals. Blue graph arrows are
               correct; red arrows are incorrect. Maze colors distinguish segments.
               Frames show refinement progress, not elapsed time.
+              Some predicted paths intersect walls even when the controller reaches the goal.
             </figcaption>
           </figure>
           <figure class="planning-results" aria-labelledby="planning-results-title">
@@ -721,7 +723,7 @@
               <img
                 src="images/planning_results.gif"
                 loading="lazy"
-                alt="Selected planning results, with all reported baselines in burgundy and EMS in navy. EMS achieves 93.18 percent first-action accuracy on 15-node graphs and 94.03 percent on 25-node graphs, versus IRED's 92.6 and 91.9. On Ghugare Medium, EMS achieves 33.67 percent success versus DD's 30, GSC's 93, and CompDiffuser's 100. On OGBench Medium stitch, EMS, GSC, and CompDiffuser each achieve 100 percent. Callouts compare evaluations and parameters with IRED, DD, and CompDiffuser, respectively."
+                alt="Selected planning results, with baselines in burgundy and EMS in navy. EMS achieves 93.18 percent first-action accuracy on 15-node graphs and 94.03 percent on 25-node graphs, versus IRED's 92.6 and 91.9. Paired Ghugare bars compare DD and EMS: 30 versus 33.67 percent success on Medium, and 0 versus 8.86 percent on Large. On OGBench Medium stitch, EMS, GSC, and CompDiffuser each achieve 100 percent. Callouts compare evaluations and parameters with IRED, DD, and CompDiffuser, respectively."
               />
             </picture>
             <figcaption>
@@ -731,8 +733,9 @@
               Ghugare, and CompDiffuser for OGBench. Evaluations count all candidates
               and segments per planning call. Maze error bars show standard deviations
               across five seeds where available; OGBench EMS uses one seed and 100 problems.
-              SA and GA denote state and goal augmentation. Full settings and larger-maze
-              results are in the paper.
+              The Ghugare panel compares full-trajectory planners; other panels retain
+              the reported baselines. Full settings and larger stitching-maze results
+              are in the paper.
             </figcaption>
           </figure>
         </section>
@@ -756,6 +759,19 @@
               energies so that refinement accounts for multiple constraints at once.
             </figcaption>
           </figure>
+        </section>
+
+        <section class="content-section" aria-labelledby="conclusion-title">
+          <h2 id="conclusion-title">Conclusion</h2>
+          <p>
+            EMS uses a shared learning objective to support reasoning and planning
+            through energy minimization. Its strongest gains are on the evaluated
+            reasoning tasks, where it achieves competitive solution quality with
+            fewer model evaluations and parameters than the diffusion-based EBM
+            baselines. Planning remains more challenging: successful execution does
+            not always mean the predicted trajectory is smooth or collision-free.
+            Improving coordination between trajectory segments is an important next step.
+          </p>
         </section>
 
         <section class="content-section citation-section" aria-labelledby="citation-title">
