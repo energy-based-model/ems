@@ -399,6 +399,11 @@
         height: auto;
       }
 
+      .planning-figure img {
+        max-width: 1100px;
+        margin-inline: auto;
+      }
+
       .planning-results {
         margin-top: 2rem;
       }
@@ -689,17 +694,22 @@
             are reported in the paper.
           </p>
           <figure class="planning-figure">
-            <img
-              src="images/planning_refinement.gif"
-              width="1500"
-              height="590"
-              loading="lazy"
-              alt="Five-stage schematic of selecting a correct first action in a directed graph and refining waypoint trajectories through two illustrative mazes. These are not recorded model rollouts."
-            />
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="images/planning_refinement_samples.png" />
+              <img
+                src="images/planning_refinement_samples.gif"
+                width="2880"
+                height="1140"
+                loading="lazy"
+                alt="Recorded optimization of 27 planning examples in three rows: nine shortest-path graphs on the left, nine OGBench Medium stitching plans in the middle, and nine Large stitching plans on the right. The first two graph rows have 15 nodes and the bottom row has 25. Green circles mark starts and burgundy stars mark goals."
+              />
+            </picture>
             <figcaption>
-              <strong>Planning through energy minimization.</strong>
-              Minimizing energy refines candidate actions and trajectories toward
-              valid plans.
+              <strong>Planning refinement samples.</strong>
+              Recorded first-action predictions and stitched maze plans.
+              Circles mark starts and stars mark goals. Blue graph arrows are
+              correct; red arrows are incorrect. Maze colors distinguish segments.
+              Frames show refinement progress, not elapsed time.
             </figcaption>
           </figure>
           <figure class="planning-results" aria-labelledby="planning-results-title">
