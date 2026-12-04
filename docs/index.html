@@ -586,18 +586,17 @@
             that can be optimized with additional computation. However, existing
             methods rely on specialized training and inference procedures, from
             differentiating through iterative optimization to annealing across
-            noise-dependent energy landscapes. We introduce Energy Minimization
-            Search (EMS), a unified framework for reasoning and planning through
+            noise-dependent energy landscapes. We introduce <em>Energy Minimization
+            Search</em> (EMS), a unified framework for reasoning and planning through
             a shared training objective and time-invariant energy minimization. EMS
             combines Equilibrium Matching with optional contrastive supervision to learn an
             energy function for each task, using the energy values to evaluate
             candidates and energy gradients to guide refinement. At inference time,
             we search on this fixed landscape, allocating additional computation to
-            more refinement steps or candidate solutions. Across graph coloring,
-            N-Queens, 3-SAT, crosswords, path finding, and maze navigation, EMS
-            achieves competitive or improved solution quality relative to baselines,
-            with substantially fewer function evaluations than the diffusion-based
-            EBM reasoning baselines.
+            more refinement steps or candidate solutions. Across reasoning and
+            planning tasks, EMS achieves competitive solution quality, with
+            substantially fewer function evaluations and 33–40% fewer parameters
+            than diffusion-based EBM baselines on the four reasoning tasks.
           </p>
         </details>
 
