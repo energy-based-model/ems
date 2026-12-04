@@ -6,11 +6,12 @@ Code for *Unifying Reasoning and Planning through Energy Minimization* (NeurIPS 
 
 ## Setup
 
-The code was run with Python 3.10. Each part has its own requirements:
+The code was run with Python 3.10. Each part has its own requirements. Install the requirements for the part you want to run; use a separate environment for PointMaze, which pins its simulator dependencies:
 
 ```bash
 pip install -r reasoning/requirements.txt
 pip install -r planning/ired-eqm/requirements.txt
+pip install -r planning/compeqm/requirements.txt
 ```
 
 ## Reasoning
@@ -32,7 +33,7 @@ git clone https://github.com/alexOarga/compositional_reasoning.git
 **Graph coloring and N-Queens** are in the repository:
 
 ```bash
-mkdir -p data/coloring
+mkdir -p data/coloring data/nqueens
 cp compositional_reasoning/comp_reasoning/data/random_graphs/*.graph data/coloring/
 cp compositional_reasoning/comp_reasoning/data/nqueens/*.txt data/nqueens/
 ```
@@ -79,20 +80,21 @@ python eval_crossword.py
 
 ### Settings
 
-All training and search settings for a task (model size, λ, β, epochs, search method, candidates, refinement steps, step size, data paths) live in `configs/<task>_config.py`. The defaults are the settings we used to reproduce the paper's results. To change a setting, edit the config file or override the field from the command line:
+All training and search settings for a task (model size, λ, β, epochs, search method, candidates, refinement steps, step size, data paths) live in `configs/<task>_config.py`. The defaults follow the reported configurations, except N-Queens uses our retrained 8-Queens settings (λ = 12, 256 candidates). To change a setting, edit the config file or override the field from the command line:
 
 ```bash
+python train_nqueens.py --n_queen 9
 python eval_nqueens.py --n_queen 9 --num_particles 1024
 python eval_sat.py --seed 13
 ```
 
-Results can differ slightly depending on the GPU, and the best target scale (`--lambd`) can shift with it. If a run falls a little short of the paper, a few more refinement steps (`--sampling_steps`) or candidates (`--num_particles`) usually close the gap. For example, our retrained 8-Queens model (λ = 12) solves all 100 boards with 256 candidates, a quarter of DiffEBM's 1,024.
+N-Queens requires a separately trained checkpoint for each board size. Results can vary with training randomness and hardware. Changing refinement steps (`--sampling_steps`) or candidates (`--num_particles`) changes the inference budget and does not guarantee an improvement.
 
 ## Planning
 
 ### Shortest Path
 
-Run every command from the `planning/ired-eqm/` directory:
+Starting from the EMS repository root, run shortest-path commands from `planning/ired-eqm/`:
 
 ```bash
 cd planning/ired-eqm
@@ -122,13 +124,30 @@ The defaults are the paper's settings. Training evaluates on both graph sizes as
 python infer.py --ckpt <checkpoint> --seed 1
 ```
 
-Results can still differ from the paper by about a point. The training-time evaluation does not seed its starting noise, and each evaluation scores 1,408 graphs per graph size, so different starting noise changes which minimum some graphs end in. The graph generator is not seeded either, so each generated dataset has different graphs, and results can also vary with the GPU.
+Results can differ from the paper. The training-time evaluation does not seed its starting noise, and each evaluation scores 1,408 graphs per graph size, so different starting noise changes which minimum some graphs end in. The graph generator is not seeded either, so each generated dataset has different graphs, and results can also vary with the GPU.
+
+`infer.py` also evaluates the final energy of each candidate for selection, even with one candidate. Its printed model-evaluation count covers refinement only: the default uses 110 refinement evaluations plus one final scoring evaluation per candidate.
+
+### Trajectory Stitching (OGBench PointMaze)
+
+Starting from the EMS repository root:
+
+```bash
+cd planning/compeqm
+python download_data.py
+./run.sh train medium
+./run.sh eval medium
+```
+
+Replace `medium` with `large` or `giant` to run the other mazes. Defaults use the final paper settings, including maze-specific guidance. See the [PointMaze README](planning/compeqm/README.md) for setup, checkpoint paths, resuming training, and optional rollout videos.
 
 ## Acknowledgements
 
 The reasoning task data, encodings, and evaluation protocols follow [Oarga & Du (2025)](https://arxiv.org/abs/2510.20607). The crossword puzzles are from Tree of Thoughts (Yao et al., 2023). The 3-SAT test formulas are from SATLIB.
 
 The shortest-path code builds on [IRED](https://github.com/yilundu/ired_code_release) (Du et al., 2024), including its graph generator, backbone, negatives, training loop, and evaluation metrics. IRED's training loop derives from [denoising-diffusion-pytorch](https://github.com/lucidrains/denoising-diffusion-pytorch) by Phil Wang, released under the MIT License (`planning/ired-eqm/LICENSE`).
+
+The PointMaze implementation follows CompDiffuser's architecture, data processing, trajectory stitching, and rollout protocol. The fixed evaluation problems and upstream license are included in `planning/compeqm/`. [CompDiffuser](https://github.com/devinluo27/comp_diffuser_release) · [OGBench](https://github.com/seohongpark/ogbench)
 
 ## Citation
 

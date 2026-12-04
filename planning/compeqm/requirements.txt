@@ -1,0 +1,13 @@
+torch>=2.4
+numpy==1.26.4
+scipy>=1.11.4
+mujoco==3.2.6
+dm_control==1.0.24
+gymnasium==1.0.0
+ogbench @ git+https://github.com/devinluo27/ogbench_cpdfu_release.git@81efc95b69b26c15086b97b790b046d659471b84
+colorama
+einops
+imageio[ffmpeg]
+tqdm
+h5py==3.12.1
+matplotlib>=3.7

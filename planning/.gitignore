@@ -1,0 +1,8 @@
+__pycache__/
+.DS_Store
+
+# Datasets, checkpoints, and run outputs are not part of the release.
+data/
+results/
+logs/
+wandb/
