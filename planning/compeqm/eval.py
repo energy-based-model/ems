@@ -75,6 +75,8 @@ def rollout(env, start, goal, make_plan, count, max_replans, recording=None):
             path, search_seconds = make_plan(obs, goal, count)
             calls.append({'step': step, 'chunks': count, 'seconds': perf_counter() - before,
                           'search_seconds': search_seconds})
+            if not np.isfinite(path).all():
+                raise FloatingPointError(f'Planner returned a nonfinite waypoint at rollout step {step}')
             if recording is not None:
                 recording.plans.append(path)
             plan_start = step

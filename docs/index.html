@@ -508,6 +508,15 @@
           padding: 1rem;
         }
       }
+
+      @media (max-width: 350px) {
+        .action-links {
+          gap: 0.5rem;
+        }
+        .btn {
+          padding-inline: 0.75rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -547,16 +556,16 @@
           </div>
 
           <div class="action-links">
-            <a class="btn btn-primary" href="#">
-              <i class="ai ai-arxiv"></i>
+            <a class="btn btn-primary" href="https://arxiv.org/abs/2612.07853" target="_blank" rel="noopener noreferrer">
+              <i class="ai ai-arxiv" aria-hidden="true"></i>
               <span>arXiv</span>
             </a>
-            <a class="btn btn-secondary" href="#">
-              <i class="fa-regular fa-file-pdf"></i>
+            <a class="btn btn-secondary" href="https://arxiv.org/pdf/2612.07853" target="_blank" rel="noopener noreferrer">
+              <i class="fa-regular fa-file-pdf" aria-hidden="true"></i>
               <span>PDF</span>
             </a>
             <a class="btn btn-secondary" href="https://github.com/energy-based-model/ems" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-github"></i>
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
               <span>Code</span>
             </a>
           </div>

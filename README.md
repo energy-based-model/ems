@@ -2,7 +2,7 @@
 
 Code for *Unifying Reasoning and Planning through Energy Minimization* (NeurIPS 2026).
 
-[Project website](https://energy-based-model.github.io/ems/)
+[Project website](https://energy-based-model.github.io/ems/) · [arXiv](https://arxiv.org/abs/2612.07853) · [PDF](https://arxiv.org/pdf/2612.07853)
 
 ## Setup
 

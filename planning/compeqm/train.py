@@ -1,6 +1,7 @@
 """Train a separate PointMaze energy per maze."""
 import argparse
 import copy
+import os
 from pathlib import Path
 
 import torch
@@ -13,7 +14,7 @@ from model import ChunkEnergy, eqm_loss
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--env', choices=ENVS, required=True)
-    parser.add_argument('--data-dir', default='~/.ogbench/data')
+    parser.add_argument('--data-dir', default=os.environ.get('DATA_DIR', '~/.ogbench/data'))
     parser.add_argument('--out', type=Path, help='default: logs/<env>/seed-<seed>')
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--device', default='cuda' if torch.cuda.is_available() else 'cpu')
@@ -141,7 +142,7 @@ def main():
             torch.save(state, tmp)
             tmp.replace(path)
         if step % 400000 == 0:
-            # Retain the release milestones, including the paper's 1.2M checkpoint.
+            # Keep EMA-only snapshots every 400k updates alongside the resumable checkpoint.
             snapshot = folder / f'ema-{step}.pt'
             tmp = snapshot.with_suffix('.tmp')
             torch.save(dict(settings=settings, step=step, limits=dataset.limits,

@@ -37,7 +37,7 @@ if __name__ == '__main__':
         sampler=sampler,
         num_workers=config.num_workers,
         pin_memory=pin_memory,
-        persistent_workers=True
+        persistent_workers=config.num_workers > 0
     )
 
     model = MLP(
