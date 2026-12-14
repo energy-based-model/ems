@@ -113,6 +113,7 @@ class HMC:
         self.num_leapfrog_steps = config.num_leapfrog_steps
         self.damping = config.damping
         self.persistent = config.persistent
+        self.detailed_balance = bool(getattr(config, "detailed_balance", False))
         self.p = None
 
     def step(self, x, energy_func):
@@ -124,6 +125,7 @@ class HMC:
         else:
             self.p = self.damping * self.p + (1 - self.damping**2)**0.5 * torch.randn_like(x)
 
+        p_init = self.p.clone() if (self.persistent and self.detailed_balance) else None
         H_init = energy.sum(dim=-1) + 0.5 * (self.p**2).sum(dim=list(range(1, self.p.ndim)))
         self.p = self.p - 0.5 * self.step_size * grad
         x_new = x.detach().requires_grad_(True)
@@ -146,7 +148,12 @@ class HMC:
         while accept.ndim < x.ndim:
             accept = accept.unsqueeze(-1)
 
-        x = accept * x_new + (1 - accept) * x
+        if self.detailed_balance:
+            x = torch.where(accept.bool(), x_new, x)
+            if self.persistent:
+                self.p = torch.where(accept.bool(), self.p, -p_init)
+        else:
+            x = accept * x_new + (1 - accept) * x
 
         return x
 
